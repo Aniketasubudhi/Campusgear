@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | CampusGear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="home">
+<header class="bar" id="nav"></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Tell us the project.<br>We lay out the kit.</h1>
+    <form class="smart" id="smart">
+      <label for="smart-text" class="ask">What are you building?</label>
+      <div class="smart-row">
+        <input id="smart-text" maxlength="200" placeholder="A weather station for the IoT lab" autocomplete="off">
+        <button class="solid" type="submit" id="smart-go">Lay out my kit</button>
+      </div>
+      <p class="smart-note" id="smart-note" role="status"></p>
+    </form>
+    <div class="chips-row">
+      <p class="ask" id="ask">Or start from</p>
+      <div class="chips" id="chips" role="group" aria-labelledby="ask"></div>
+    </div>
+  </section>
+
+  <section class="bom" id="bom" hidden aria-live="polite">
+    <p class="kit-label" id="bom-title"></p>
+    <div class="kit-layout">
+      <div class="kit-grid" id="bom-rows"></div>
+      <aside class="slip" id="kit-slip" aria-label="Kit slip">
+        <h2>CAMPUSGEAR KIT SLIP</h2>
+        <p class="sub" id="slip-sub"></p>
+        <div class="dates">
+          <label>From <input type="date" id="kit-from"></label>
+          <label>Until <input type="date" id="kit-until"></label>
+        </div>
+        <ul id="slip-lines"></ul>
+        <dl id="slip-sum"></dl>
+        <button class="send" type="button" id="kit-send">Request the kit</button>
+        <p class="note" id="slip-note">Each owner approves their own parts.</p>
+        <div class="result" id="slip-result" role="status"></div>
+      </aside>
+    </div>
+    <p class="bom-foot" id="bom-foot"></p>
+  </section>
+
+  <p class="hero-links"><a href="/browse">Or browse every item on campus</a></p>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="dlg">
+  <div class="dlg-head"><h2 id="dlg-title"></h2><button type="button" id="dlg-close">Close</button></div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

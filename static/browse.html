@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse items | CampusGear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="browse">
+<header class="bar" id="nav"></header>
+<main class="wrap">
+  <section class="browse" id="browse">
+    <h2 class="section">Browse items</h2>
+    <label class="searchbar">Search items
+      <input id="browse-search" type="search" placeholder="Type a name, serial number, category or owner, e.g. ultrasonic" autocomplete="off">
+    </label>
+    <form class="filters" id="filters">
+      <label>Category <select name="category"><option value="">Any</option></select></label>
+      <label>Max rent per day (Rs) <input name="max_rent" type="number" min="0" inputmode="numeric" placeholder="No limit"></label>
+      <label>Condition at least
+        <select name="min_condition">
+          <option value="">Any</option><option value="FAIR">Fair</option><option value="GOOD">Good</option>
+          <option value="LIKE_NEW">Like new</option><option value="NEW">New</option>
+        </select></label>
+      <label>Needed from <input name="from" type="date"></label>
+      <label>Needed until <input name="until" type="date"></label>
+      <button class="go" type="submit">Apply filters</button>
+      <button class="reset" type="button" id="reset">Clear filters</button>
+    </form>
+    <div class="status" id="status"></div>
+    <ul class="cal-legend" aria-label="Calendar colours">
+      <li><i class="free"></i>Free</li><li><i class="booked"></i>Booked</li><li><i class="out"></i>With a borrower</li><li><i class="free mine"></i>Your dates</li>
+    </ul>
+    <ul class="units" id="units"></ul>
+  </section>
+  <section class="browse out-section">
+    <h2 class="section">Out on loan right now</h2>
+    <p class="section-sub">Can't find what you need? Ask to be told the moment one comes back.</p>
+    <ul class="out-list" id="out-now"></ul>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="dlg">
+  <div class="dlg-head"><h2 id="dlg-title"></h2><button type="button" id="dlg-close">Close</button></div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>
